@@ -2,6 +2,7 @@
 #include "App.h"
 #include "AppState.h"
 
+
 using namespace GochuEngine;
 using namespace GochuEngine::Core;
 using namespace GochuEngine::Graphics;
@@ -11,7 +12,9 @@ void App::Run(const AppConfig& config)
 {
 	LOG("App Started");
 
-	// initialize all singletons and window(staticInitialize)
+	// initialize all singletons
+
+	// initialize starting state
 	Window myWindow;
 	myWindow.Initialize(
 		GetModuleHandle(nullptr),
@@ -19,39 +22,36 @@ void App::Run(const AppConfig& config)
 		config.winWidth,
 		config.winHeight
 	);
-
-
 	auto handle = myWindow.GetWindowHandle();
 	GraphicsSystem::StaticInitialize(handle, false);
 	InputSystem::StaticInitialize(handle);
-	TextureManager::StaticInitialize(L"../../Assets/Textures/");
-
-	// initialize starting state
-	ASSERT(m_currentState != nullptr, "App: no state is set");
-	m_currentState->Initialize();
+	DebugUI::StaticInitialize(handle, false, false);
+	TextureManager::StaticInitialize("../../Assets/Textures");
+	SimpleDraw::StaticInitialize(10000);
+	//initialize starting state
+	ASSERT(mCurrentState != nullptr, "App: no state is set");
+	mCurrentState->Initialize();
 
 	InputSystem* input = InputSystem::Get();
 	// updates
-
-	m_isRunning = true;
-	while (m_isRunning)
+	mIsRunning = true;
+	while (mIsRunning)
 	{
 		myWindow.ProcessMessage();
 		input->Update();
-		// updating all that needs updates
-		if (!myWindow.IsActive())
+		// updating all that need updates
+		if (!myWindow.IsActive() || input->IsKeyPressed(KeyCode::ESCAPE))
 		{
+
 			Quit();
 			continue;
 		}
-
-		if (m_nextState != nullptr)
+		if (mNextState != nullptr)
 		{
-			m_currentState->Terminate();
-			m_currentState = std::exchange(m_nextState, nullptr);
-			m_currentState->Initialize();
+			mCurrentState->Terminate();
+			mCurrentState = std::exchange(mNextState, nullptr);
+			mCurrentState->Initialize();
 		}
-
 		float deltaTime = TimeUtil::GetDeltaTime();
 
 #if defined(_DEBUG)
@@ -60,37 +60,40 @@ void App::Run(const AppConfig& config)
 			continue;
 		}
 #endif
-
-		m_currentState->Update(deltaTime);
+		mCurrentState->Update(deltaTime);
 
 		GraphicsSystem* gs = GraphicsSystem::Get();
 		gs->BeginRender();
-		m_currentState->Render();
-		m_currentState->DebugUI();
+		mCurrentState->Render();
+		DebugUI::BeginRender();
+		mCurrentState->DebugUI();
+		DebugUI::EndRender();
 		gs->EndRender();
 	}
-
-	LOG("App Is Terminating");
+	LOG("App is Terminating");
 	// terminate last state
-	m_currentState->Terminate();
+	mCurrentState->Terminate();
 
 	// terminate all singletons
+	SimpleDraw::StaticTerminate();
 	TextureManager::StaticTerminate();
 	InputSystem::StaticTerminate();
+	DebugUI::StaticTerminate();
 	GraphicsSystem::StaticTerminate();
+
 	myWindow.Terminate();
 }
 
 void App::Quit()
 {
-	m_isRunning = false;
+	mIsRunning = false;
 }
 
-void GochuEngine::App::ChangeState(const std::string& stateName)
+void App::ChangeState(const std::string& stateName)
 {
-	auto iter = m_appStates.find(stateName);
-	if (iter != m_appStates.end())
+	auto iter = mAppStates.find(stateName);
+	if (iter != mAppStates.end())
 	{
-		m_nextState = iter->second.get();
+		mNextState = iter->second.get();
 	}
 }

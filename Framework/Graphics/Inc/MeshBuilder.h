@@ -4,32 +4,29 @@
 
 namespace GochuEngine::Graphics
 {
-	class MeshBuilder
-	{
-	public:
-		// cube
-		static MeshPC CreateCubePC(float size, const Color& color);
-		static MeshPC CreateCubePC(float size);
+    class MeshBuilder
+    {
+    public:
+        //cube
+        static MeshPC CreateCubePC(float size, const Color& color);
+        static MeshPC CreateCubePC(float size);
+        static MeshPX CreateCubePX(float size);
+        static MeshPC CreatePyramidPC(float size, float height);
 
-		// rectangle
-		static MeshPC CreateRectanglePC(float width, float height, float depth);
+        // rectangle
 
-		// plane
-		static MeshPC CreatePlanePC(int numRows, int numColumns, float spacing, bool horizontal = true);
-		static MeshPX CreatePlanePX(int numRows, int numColumns, float spacing, bool horizontal = true);
+        static MeshPC CreateRectanglePC(float width, float height, float depth);
 
-		// cylinder
-		static MeshPC CreateCylinderPC(int slices, int rings);
+        //plane
+        static MeshPC CreatePlanePC(int numRows, int numCols, float spacing, bool horizontal = true);
+        static MeshPX CreatePlanePX(int numRows, int numCols, float spacing, bool horizontal = true);
 
-		// sphere
-		static MeshPC CreateSpherePC(int slices, int rings, float radius);
-		static MeshPX CreateSpherePX(int slices, int rings, float radius);
+        //cylinder
+        static MeshPC CreateCylinderPC(int slices, int rings);
+        //sphere
+        static MeshPC CreateSpherePC(int slices, int rings, float radius);
+        static MeshPX CreateSpherePX(int slices, int rings, float radius);
 
-		// pyramid
-		// static MeshPC CreatePyramid(float size);
-
-		// skybox 
-		static MeshPX CreateSkySpherePX(int slices, int rings, float radius);
-
-	};
+        static MeshPX CreateSkySpherePX(int rings, int slices, float radius);
+    };
 }

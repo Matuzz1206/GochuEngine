@@ -3,7 +3,6 @@
 namespace GochuEngine
 {
 	class AppState;
-
 	struct AppConfig
 	{
 		std::wstring appName = L"AppName";
@@ -11,7 +10,6 @@ namespace GochuEngine
 		uint32_t winHeight = 720;
 	};
 
-	// final means you can't inherit from it
 	class App final
 	{
 	public:
@@ -24,30 +22,27 @@ namespace GochuEngine
 			static_assert(std::is_base_of_v<AppState, StateType>,
 				"App: AddState must be of type AppState");
 
-			auto [iter, success] = m_appStates.try_emplace(stateName, nullptr);
+			auto [iter, success] = mAppStates.try_emplace(stateName, nullptr);
 			if (success)
 			{
 				auto& ptr = iter->second;
 				ptr = std::make_unique<StateType>();
-				if (m_currentState == nullptr)
+
+				if (mCurrentState == nullptr)
 				{
 					LOG("App: Current state %s", stateName.c_str());
-					m_currentState = ptr.get();
+					mCurrentState = ptr.get();
 				}
 			}
 		}
-
 		void ChangeState(const std::string& stateName);
-
 	private:
-		bool m_isRunning = false;
+		bool mIsRunning = false;
 
 		using AppStateMap = std::map<std::string, std::unique_ptr<AppState>>;
-		AppStateMap m_appStates;
-		AppState* m_currentState = nullptr;
-		AppState* m_nextState = nullptr;
+		AppStateMap mAppStates;
+		AppState* mCurrentState = nullptr;
+		AppState* mNextState = nullptr;
 
 	};
-
-
 }
