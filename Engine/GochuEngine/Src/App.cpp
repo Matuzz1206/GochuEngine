@@ -26,7 +26,7 @@ void App::Run(const AppConfig& config)
 	GraphicsSystem::StaticInitialize(handle, false);
 	InputSystem::StaticInitialize(handle);
 	DebugUI::StaticInitialize(handle, false, false);
-	TextureManager::StaticInitialize("../../Assets/Textures");
+	TextureManager::StaticInitialize("../../Textures");
 	SimpleDraw::StaticInitialize(10000);
 	//initialize starting state
 	ASSERT(mCurrentState != nullptr, "App: no state is set");

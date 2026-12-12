@@ -6,7 +6,7 @@ using namespace GochuEngine;
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
 {
     AppConfig config;
-    config.appName = L"Hello Debug";
+    config.appName = L"Solar System";
 
     App& myApp = MainApp();
     myApp.AddState<GameState>("GameState");

@@ -19,16 +19,16 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="GameState.cpp" />
-    <ClCompile Include="WinMain.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="GameState.h" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\..\Engine\GochuEngine\GochuEngine.vcxproj">
       <Project>{da9f497a-94bc-4e4a-adae-d1939e240a07}</Project>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\08_Final_Exam\GameState.cpp" />
+    <ClCompile Include="..\08_Final_Exam\MinMain.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\08_Final_Exam\GameState.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
@@ -36,6 +36,7 @@
     <ProjectGuid>{99c5db85-85e8-4915-ad08-e4ec63d85c44}</ProjectGuid>
     <RootNamespace>My07HelloDebug</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>08_Final</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
